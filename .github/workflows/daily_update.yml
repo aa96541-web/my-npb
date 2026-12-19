@@ -4,7 +4,7 @@ on:
   schedule:
     # UTC 21:00 = 日本時間(JST) 翌朝 06:00
     - cron: '0 21 * * *'
-  workflow_dispatch: # GitHubのActions画面から手動テスト実行も可能
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,7 +24,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
 
       - name: 依存ライブラリをインストール
         run: pip install requests beautifulsoup4
