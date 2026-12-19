@@ -10,7 +10,6 @@ from bs4 import BeautifulSoup
 DATA_PATH = Path("data/players.json")
 JST = timezone(timedelta(hours=9))
 
-# 球団名・略称 → 球団コード
 TEAM_MAP = {
     "読売": "G", "巨人": "G",
     "阪神": "T",
@@ -29,6 +28,11 @@ TEAM_MAP = {
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; MyNPBDirectoryBot/1.0)"
 }
+
+
+def normalize_name(name: str) -> str:
+    """空白を除去して選手名の照合精度を上げる"""
+    return re.sub(r"\s+", "", name or "")
 
 
 def load_existing_data() -> Dict[str, Any]:
@@ -65,7 +69,6 @@ def fetch_npb_transactions() -> List[Dict[str, str]]:
         return transfers
 
     soup = BeautifulSoup(res.text, "html.parser")
-    # テーブル行やリストから日付・球団・選手名を簡易抽出
     for tr in soup.select("table tr"):
         cols = [re.sub(r"\s+", " ", td.get_text(strip=True)) for td in tr.find_all(["th", "td"])]
         if len(cols) < 3:
@@ -82,7 +85,6 @@ def fetch_npb_transactions() -> List[Dict[str, str]]:
             else datetime.now(JST).strftime("%Y/%m/%d")
         )
 
-        # 種別判定
         if "FA" in row_text:
             tr_type = "FA関連"
         elif "トレード" in row_text:
@@ -105,6 +107,50 @@ def fetch_npb_transactions() -> List[Dict[str, str]]:
     return transfers[:20]
 
 
+def apply_transfers_to_players(
+    players: List[Dict[str, Any]], transfers: List[Dict[str, str]]
+) -> int:
+    """異動ニュースの内容をもとに名鑑（players）の所属・ステータスを自動更新する"""
+    player_index = {normalize_name(p.get("name", "")): p for p in players}
+    updated_count = 0
+
+    for t in transfers:
+        name_key = normalize_name(t.get("name", ""))
+        tr_type = str(t.get("type") or "")
+        to_team = detect_team_code(str(t.get("to") or ""))
+
+        if not name_key:
+            continue
+
+        target = player_index.get(name_key)
+        if not target:
+            continue
+
+        changed = False
+
+        # 球団コードが明確な移籍（FA加入・トレードなど）は team を更新
+        if to_team and any(k in tr_type for k in ("FA", "トレード", "移籍")):
+            if target.get("team") != to_team:
+                target["team"] = to_team
+                changed = True
+
+        # ステータス更新
+        if "育成" in tr_type and target.get("status") != "育成":
+            target["status"] = "育成"
+            changed = True
+        elif "支配下" in tr_type and target.get("status") != "支配下":
+            target["status"] = "支配下"
+            changed = True
+        elif ("退団" in tr_type or "自由契約" in tr_type) and target.get("status") != "退団・自由契約":
+            target["status"] = "退団・自由契約"
+            changed = True
+
+        if changed:
+            updated_count += 1
+
+    return updated_count
+
+
 def merge_transfers(
     existing: List[Dict[str, str]], fetched: List[Dict[str, str]]
 ) -> List[Dict[str, str]]:
@@ -121,10 +167,13 @@ def merge_transfers(
 def main() -> None:
     data = load_existing_data()
 
-    # 既存の選手データ（年俸・成績・経歴など）は維持したまま、異動情報と更新日時を更新
     fetched_transfers = fetch_npb_transactions()
     if fetched_transfers:
         data["transfers"] = merge_transfers(data.get("transfers", []), fetched_transfers)
+        # 取得した異動情報を名鑑側にも自動反映
+        synced = apply_transfers_to_players(data.get("players", []), fetched_transfers)
+    else:
+        synced = 0
 
     data["updated_at"] = datetime.now(JST).strftime("%Y-%m-%d %H:%M")
 
@@ -133,7 +182,10 @@ def main() -> None:
         json.dumps(data, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    print(f"[OK] {DATA_PATH} を更新しました（選手数: {len(data.get('players', []))} / 異動数: {len(data.get('transfers', []))}）")
+    print(
+        f"[OK] {DATA_PATH} を更新しました"
+        f"（選手数: {len(data.get('players', []))} / 異動数: {len(data.get('transfers', []))} / 名鑑反映: {synced}件）"
+    )
 
 
 if __name__ == "__main__":
