@@ -1,0 +1,277 @@
+{
+  "updated_at": "2026-12-19 12:00",
+  "players": [
+    {
+      "id": "db-staff-81-相川亮二",
+      "team": "DB",
+      "role": "manager",
+      "number": "81",
+      "name": "相川 亮二",
+      "position": "監督",
+      "status": "首脳陣",
+      "salary": "-",
+      "salary_diff": "±0",
+      "stats": {},
+      "career": "横浜→ヤクルト→巨人→DeNAコーチ・監督"
+    },
+    {
+      "id": "db-p-11-東克樹",
+      "team": "DB",
+      "role": "player",
+      "number": "11",
+      "name": "東 克樹",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "3億円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "db-p-19-山崎康晃",
+      "team": "DB",
+      "role": "player",
+      "number": "19",
+      "name": "山崎 康晃",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "3億円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "db-p-13-伊勢大夢",
+      "team": "DB",
+      "role": "player",
+      "number": "13",
+      "name": "伊勢 大夢",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "1億4,000万円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "db-p-25-筒香嘉智",
+      "team": "DB",
+      "role": "player",
+      "number": "25",
+      "name": "筒香 嘉智",
+      "position": "外野手",
+      "status": "支配下",
+      "salary": "3億円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "db-p-2-牧秀悟",
+      "team": "DB",
+      "role": "player",
+      "number": "2",
+      "name": "牧 秀悟",
+      "position": "内野手",
+      "status": "支配下",
+      "salary": "2億5,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "db-p-51-宮崎敏郎",
+      "team": "DB",
+      "role": "player",
+      "number": "51",
+      "name": "宮崎 敏郎",
+      "position": "内野手",
+      "status": "支配下",
+      "salary": "2億円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "db-p-7-佐野恵太",
+      "team": "DB",
+      "role": "player",
+      "number": "7",
+      "name": "佐野 恵太",
+      "position": "外野手",
+      "status": "支配下",
+      "salary": "1億7,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "db-p-50-山本祐大",
+      "team": "DB",
+      "role": "player",
+      "number": "50",
+      "name": "山本 祐大",
+      "position": "捕手",
+      "status": "支配下",
+      "salary": "7,300万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "db-p-4-度会隆輝",
+      "team": "DB",
+      "role": "player",
+      "number": "4",
+      "name": "度会 隆輝",
+      "position": "外野手",
+      "status": "支配下",
+      "salary": "6,700万円",
+      "salary_diff": "+3,200万円",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "c-staff-25-新井貴浩",
+      "team": "C",
+      "role": "manager",
+      "number": "25",
+      "name": "新井 貴浩",
+      "position": "監督",
+      "status": "首脳陣",
+      "salary": "-",
+      "salary_diff": "±0",
+      "stats": {},
+      "career": "広島→阪神→広島監督"
+    },
+    {
+      "id": "c-p-18-森下暢仁",
+      "team": "C",
+      "role": "player",
+      "number": "18",
+      "name": "森下 暢仁",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "2億円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "c-p-14-大瀬良大地",
+      "team": "C",
+      "role": "player",
+      "number": "14",
+      "name": "大瀬良 大地",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "2億円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "c-p-19-床田寛樹",
+      "team": "C",
+      "role": "player",
+      "number": "19",
+      "name": "床田 寛樹",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "1億8,500万円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "c-p-20-栗林良吏",
+      "team": "C",
+      "role": "player",
+      "number": "20",
+      "name": "栗林 良吏",
+      "position": "投手",
+      "status": "支配下",
+      "salary": "1億8,000万円",
+      "salary_diff": "±0",
+      "stats": { "era": "-", "w": 0, "l": 0, "sv": 0 }
+    },
+    {
+      "id": "c-p-33-菊池涼介",
+      "team": "C",
+      "role": "player",
+      "number": "33",
+      "name": "菊池 涼介",
+      "position": "内野手",
+      "status": "支配下",
+      "salary": "1億7,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "c-p-5-小園海斗",
+      "team": "C",
+      "role": "player",
+      "number": "5",
+      "name": "小園 海斗",
+      "position": "内野手",
+      "status": "支配下",
+      "salary": "1億5,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "c-p-31-坂倉将吾",
+      "team": "C",
+      "role": "player",
+      "number": "31",
+      "name": "坂倉 将吾",
+      "position": "捕手",
+      "status": "支配下",
+      "salary": "1億4,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "c-p-9-秋山翔吾",
+      "team": "C",
+      "role": "player",
+      "number": "9",
+      "name": "秋山 翔吾",
+      "position": "外野手",
+      "status": "支配下",
+      "salary": "1億3,000万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    },
+    {
+      "id": "c-p-61-ファビアン",
+      "team": "C",
+      "role": "player",
+      "number": "61",
+      "name": "S.ファビアン",
+      "position": "外野手",
+      "status": "支配下",
+      "salary": "1億8,500万円",
+      "salary_diff": "±0",
+      "stats": { "avg": "-", "hr": 0, "rbi": 0, "sb": 0 }
+    }
+  ],
+  "transfers": [
+    {
+      "date": "2026/12/17",
+      "type": "FA加入",
+      "name": "太田 光",
+      "from": "E（楽天）",
+      "to": "C（広島）"
+    },
+    {
+      "date": "2026/12/17",
+      "type": "FA残留",
+      "name": "床田 寛樹",
+      "from": "C #19",
+      "to": "C #19"
+    },
+    {
+      "date": "2026/12/16",
+      "type": "育成契約",
+      "name": "大貫 晋一",
+      "from": "DB #16",
+      "to": "DB #116"
+    },
+    {
+      "date": "2026/10/05",
+      "type": "監督続投",
+      "name": "相川 亮二",
+      "from": "DB #81",
+      "to": "DB #81"
+    }
+  ]
+}
